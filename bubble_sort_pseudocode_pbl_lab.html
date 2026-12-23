@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubble Sort Pseudocode PBL Lab</title>
+<style>
+:root{
+  --navy:#182b49;--blue:#4f7cff;--cyan:#22c1dc;--purple:#8b5cf6;
+  --pink:#ec4899;--green:#22c55e;--orange:#f59e0b;--red:#ef4444;
+  --bg:#f4f8ff;--card:#fff;--ink:#223046;--muted:#64748b;--line:#dbe7f3;
+  --shadow:0 12px 30px rgba(37,62,104,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:linear-gradient(135deg,#eef7ff,#faf4ff)}
+header{background:linear-gradient(115deg,var(--navy),var(--blue),var(--purple));color:white;padding:28px 5%}
+header h1{margin:0 0 8px;font-size:clamp(1.7rem,4vw,2.7rem)}
+header p{margin:0;max-width:1000px;line-height:1.55}
+.container{width:min(1220px,94%);margin:24px auto 50px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:20px}
+.card h2{margin-top:0;color:var(--navy)}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+.scenario{border-left:7px solid var(--pink);background:linear-gradient(90deg,#fff4fa,#fff)}
+.badge{display:inline-block;background:#e8f8ef;color:#157347;border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:bold}
+.challenge{background:#fff7ed;border-left:6px solid var(--orange);padding:14px;border-radius:12px;margin-top:14px;line-height:1.5}
+.pseudo{background:#101827;color:#e5eefc;padding:16px;border-radius:14px;font-family:Consolas,monospace;line-height:1.65;overflow:auto}
+.pseudo .kw{color:#7dd3fc}.pseudo .hl{display:block;background:rgba(139,92,246,.35);border-radius:6px;padding:0 5px}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:bold;cursor:pointer;background:var(--blue);color:white;margin:4px;transition:.2s}
+button:hover{transform:translateY(-1px)} button.secondary{background:#eef2ff;color:#3730a3}
+button.success{background:var(--green)} button.warn{background:var(--orange)}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.option{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:left}
+.option.selected{outline:3px solid rgba(139,92,246,.22);border-color:var(--purple);background:#faf5ff}
+input[type=text],textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit}
+textarea{min-height:90px;resize:vertical}
+label{font-weight:bold;display:block;margin:10px 0 6px}
+canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:linear-gradient(#fcfeff,#f1f6ff)}
+.controls{text-align:center}
+.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.metric{padding:12px;background:#f7fbff;border:1px solid var(--line);border-radius:12px;text-align:center}
+.metric strong{display:block;font-size:1.4rem;color:var(--navy)}
+.result{display:none;padding:12px;border-radius:10px;margin-top:10px;line-height:1.45}
+.result.show{display:block}.good{background:#ecfdf5;color:#166534}.neutral{background:#eff6ff;color:#1d4ed8}.alert{background:#fff7ed;color:#9a3412}
+.question{padding:13px;background:#f8fafc;border-radius:12px;border-left:4px solid var(--cyan);margin:10px 0}
+.snapshot{padding:11px;background:#f8fafc;border-radius:10px;border-left:4px solid var(--green);margin:8px 0}
+.small{font-size:.9rem;color:var(--muted);line-height:1.5}
+.progress{height:10px;background:#e8eef7;border-radius:999px;overflow:hidden}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.3s}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}.metric-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>🫧 Bubble Sort Pseudocode: Problem-Based Learning Lab</h1>
+<p>Predict how an algorithm behaves, investigate each pseudocode step, compare strategies, analyse evidence, justify a recommendation, and reflect on your reasoning.</p>
+</header>
+
+<main class="container">
+<section class="card scenario">
+<span class="badge">PBL Scenario</span>
+<h2>The Student Marks Display Problem</h2>
+<p>A department has received the following quiz scores from a small programming activity: <strong>42, 17, 35, 8, 26</strong>. The faculty wants the scores arranged from lowest to highest before displaying them. A student proposes using the following pseudocode but is unsure why it works, how many comparisons it performs, and whether every pass is necessary.</p>
+<div class="challenge"><strong>Your challenge:</strong> Act as an algorithm investigator. Before running the algorithm, predict what will happen. Then use the simulation to trace the pseudocode, identify patterns, compare passes, and justify when Bubble Sort may or may not be an appropriate recommendation.</div>
+</section>
+
+<div class="grid">
+<section class="card">
+<h2>1. Read the Bubble Sort pseudocode</h2>
+<div class="pseudo">
+<span id="p1">1. <span class="kw">for</span> pass ← 1 <span class="kw">to</span> n − 1</span>
+<span id="p2">2. &nbsp;&nbsp;<span class="kw">for</span> j ← 0 <span class="kw">to</span> n − pass − 1</span>
+<span id="p3">3. &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> A[j] &gt; A[j + 1] <span class="kw">then</span></span>
+<span id="p4">4. &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;swap A[j] and A[j + 1]</span>
+<span id="p5">5. &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">end if</span></span>
+<span id="p6">6. &nbsp;&nbsp;<span class="kw">end for</span></span>
+<span id="p7">7. <span class="kw">end for</span></span>
+</div>
+<p class="small">The outer loop represents passes. The inner loop compares adjacent elements. A swap occurs only when the left value is greater than the right value.</p>
+</section>
+
+<section class="card">
+<h2>2. Predict before running</h2>
+<p><strong>What do you predict will happen after the first complete pass?</strong></p>
+<div class="options" id="predictionOptions">
+<button class="option" data-p="largest">The largest value will move to the last position</button>
+<button class="option" data-p="smallest">The smallest value will move to the first position</button>
+<button class="option" data-p="sorted">The entire array will be sorted</button>
+<button class="option" data-p="random">The values will change randomly</button>
+</div>
+<label>Why do you predict this?</label>
+<input id="predictionReason" type="text" placeholder="Explain using the adjacent comparison rule...">
+<button id="lockPrediction" class="success">Record Prediction</button>
+<div id="predictionFeedback" class="result neutral"></div>
+</section>
+</div>
+
+<div class="grid">
+<section class="card">
+<h2>3. Investigate step by step</h2>
+<canvas id="canvas" width="720" height="350"></canvas>
+<div class="controls">
+<button id="reset" class="secondary">↻ Reset</button>
+<button id="prev" class="secondary">◀ Previous</button>
+<button id="next">Next Pseudocode Step ▶</button>
+<button id="auto" class="warn">▶ Auto Run</button>
+<button id="snapshot" class="success">Save Investigation Snapshot</button>
+</div>
+<div class="metric-row">
+<div class="metric">Pass<strong id="pass">0</strong></div>
+<div class="metric">Comparisons<strong id="comparisons">0</strong></div>
+<div class="metric">Swaps<strong id="swaps">0</strong></div>
+</div>
+<p class="small" id="stepExplanation">Start by making a prediction, then investigate the adjacent comparisons.</p>
+</section>
+
+<section class="card">
+<h2>What should you investigate?</h2>
+<div class="question"><strong>Observe:</strong> Which values are compared at the current step? What condition is being tested?</div>
+<div class="question"><strong>Compare:</strong> What is different after one pass compared with the original array?</div>
+<div class="question"><strong>Analyse:</strong> Why does the largest unsorted value tend to move toward the right?</div>
+<div class="question"><strong>Investigate:</strong> Does every comparison result in a swap? Find evidence.</div>
+<h3>Try another input</h3>
+<label>Enter five comma-separated integers</label>
+<input id="customArray" type="text" value="42,17,35,8,26">
+<button id="loadArray">Load New Array</button>
+<p class="small">Example: 5,1,4,2,8. Use five numbers for the clearest comparison.</p>
+</section>
+</div>
+
+<div class="grid">
+<section class="card">
+<h2>4. Compare your investigation snapshots</h2>
+<div id="snapshots"><p class="small">No snapshots saved yet.</p></div>
+<button id="clearSnapshots" class="secondary">Clear Snapshots</button>
+</section>
+<section class="card">
+<h2>5. Investigation Notebook</h2>
+<div class="question"><strong>What pattern did you observe across passes?</strong><textarea id="patternNote" placeholder="Describe the movement of values using evidence from the simulation..."></textarea></div>
+<div class="question"><strong>What is the role of the inner loop boundary n − pass − 1?</strong><textarea id="boundaryNote" placeholder="Explain why the number of comparisons can decrease after each pass..."></textarea></div>
+<button id="saveNotes">Save Notes</button>
+<div id="noteFeedback" class="result good"></div>
+</section>
+</div>
+
+<section class="card">
+<h2>6. Analyse and justify a recommendation</h2>
+<label>Which recommendation is best justified by your investigation?</label>
+<select id="recommendation">
+<option value="">Choose one...</option>
+<option>Bubble Sort is suitable for teaching adjacent comparisons and swaps on small lists.</option>
+<option>Bubble Sort should always be used because it is easy to understand.</option>
+<option>Bubble Sort randomly rearranges values until they become sorted.</option>
+<option>The number of swaps is always equal to the number of comparisons.</option>
+</select>
+<label>Justify your recommendation using evidence from your run</label>
+<textarea id="justification" placeholder="Refer to passes, comparisons, swaps, or the observed movement of values..."></textarea>
+<button id="evaluate" class="warn">Evaluate My Justification</button>
+<div id="recommendationFeedback" class="result neutral"></div>
+</section>
+
+<section class="card">
+<h2>7. Reflect on your algorithmic reasoning</h2>
+<div class="question"><strong>How did your prediction compare with the evidence after the first pass?</strong><textarea class="reflection"></textarea></div>
+<div class="question"><strong>Why is tracing pseudocode useful before writing a program?</strong><textarea class="reflection"></textarea></div>
+<div class="question"><strong>If you had a very large dataset, what questions would you ask before recommending Bubble Sort?</strong><textarea class="reflection"></textarea></div>
+<button id="complete" class="success">Complete PBL Reflection</button>
+<div id="completion" class="result good"></div>
+<h3>Learning Progress</h3>
+<div class="progress"><div id="progressBar"></div></div>
+<p class="small" id="progressText">0/4 major PBL stages completed.</p>
+</section>
+</main>
+
+<script>
+/*
+  Bubble Sort PBL Lab
+  Offline educational simulation.
+  The code first converts Bubble Sort into a sequence of traceable events.
+  The UI then lets students investigate those events one at a time.
+*/
+const $ = id => document.getElementById(id);
+
+const app = {
+  initial:[42,17,35,8,26],
+  events:[],
+  index:0,
+  prediction:null,
+  snapshots:[],
+  notes:false,
+  recommendation:false,
+  timer:null
+};
+
+function buildTrace(input){
+  const a=[...input], events=[];
+  let comparisons=0, swaps=0, n=a.length;
+  events.push({type:"start",array:[...a],pass:0,comparisons,swaps,msg:"Initial array loaded. Read the pseudocode and predict what the first pass will do."});
+  for(let pass=1; pass<n; pass++){
+    events.push({type:"pass",array:[...a],pass,comparisons,swaps,msg:`Outer loop begins Pass ${pass}.`});
+    for(let j=0;j<n-pass;j++){
+      comparisons++;
+      const left=a[j], right=a[j+1];
+      events.push({type:"compare",array:[...a],pass,j,comparisons,swaps,msg:`Compare A[${j}] = ${left} with A[${j+1}] = ${right}. Test whether ${left} > ${right}.`});
+      if(a[j]>a[j+1]){
+        [a[j],a[j+1]]=[a[j+1],a[j]];
+        swaps++;
+        events.push({type:"swap",array:[...a],pass,j,comparisons,swaps,msg:`Condition is true, so the adjacent values are swapped.`});
+      } else {
+        events.push({type:"noswap",array:[...a],pass,j,comparisons,swaps,msg:`Condition is false, so no swap is needed.`});
+      }
+    }
+    events.push({type:"passend",array:[...a],pass,comparisons,swaps,msg:`Pass ${pass} is complete. Compare this arrangement with the previous pass.`});
+  }
+  events.push({type:"done",array:[...a],pass:n-1,comparisons,swaps,msg:"The trace is complete. The array is sorted in ascending order."});
+  return events;
+}
+
+function highlight(ev){
+  ["p1","p2","p3","p4","p5","p6","p7"].forEach(id=>$(id).classList.remove("hl"));
+  if(ev.type==="pass") $("p1").classList.add("hl");
+  if(["compare","swap","noswap"].includes(ev.type)) {$("p2").classList.add("hl");$("p3").classList.add("hl");}
+  if(ev.type==="swap") $("p4").classList.add("hl");
+  if(ev.type==="passend") $("p6").classList.add("hl");
+  if(ev.type==="done") $("p7").classList.add("hl");
+}
+
+function render(){
+  const ev=app.events[app.index];
+  $("pass").textContent=ev.pass;
+  $("comparisons").textContent=ev.comparisons;
+  $("swaps").textContent=ev.swaps;
+  $("stepExplanation").textContent=ev.msg;
+  highlight(ev); draw(ev);
+}
+
+function draw(ev){
+  const c=$("canvas"),ctx=c.getContext("2d"),W=c.width,H=c.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#17324d";ctx.font="bold 18px Arial";
+  ctx.fillText("Current Bubble Sort State",25,32);
+  const arr=ev.array, max=Math.max(...arr,1), barW=Math.min(90,(W-100)/arr.length);
+  const gap=18,total=arr.length*barW+(arr.length-1)*gap,start=(W-total)/2;
+  arr.forEach((v,i)=>{
+    const h=(v/max)*190, x=start+i*(barW+gap), y=270-h;
+    let color="#4f7cff";
+    if(ev.j===i||ev.j+1===i) color=ev.type==="swap"?"#ef4444":"#f59e0b";
+    if(i>=arr.length-ev.pass && ev.pass>0 && ev.type!=="compare" && ev.type!=="swap") color="#22c55e";
+    ctx.fillStyle=color;ctx.fillRect(x,y,barW,h);
+    ctx.fillStyle="#17324d";ctx.font="bold 20px Arial";ctx.textAlign="center";
+    ctx.fillText(v,x+barW/2,y-10);ctx.font="14px Arial";ctx.fillText("A["+i+"]",x+barW/2,300);
+  });
+  ctx.textAlign="left";ctx.fillStyle="#64748b";ctx.font="14px Arial";
+  ctx.fillText("Orange/red bars: current adjacent comparison/swap. Green: positions increasingly fixed after completed passes.",25,330);
+}
+
+function reset(){
+  clearInterval(app.timer);app.timer=null;
+  app.events=buildTrace(app.initial);app.index=0;render();
+}
+$("next").onclick=()=>{if(app.index<app.events.length-1){app.index++;render();}};
+$("prev").onclick=()=>{if(app.index>0){app.index--;render();}};
+$("reset").onclick=reset;
+
+$("auto").onclick=()=>{
+  if(app.timer){clearInterval(app.timer);app.timer=null;$("auto").textContent="▶ Auto Run";return;}
+  $("auto").textContent="⏸ Pause";
+  app.timer=setInterval(()=>{
+    if(app.index>=app.events.length-1){clearInterval(app.timer);app.timer=null;$("auto").textContent="▶ Auto Run";}
+    else {$("next").click();}
+  },700);
+};
+
+document.querySelectorAll(".option").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
+  b.classList.add("selected");app.prediction=b.dataset.p;updateProgress();
+});
+$("lockPrediction").onclick=()=>{
+  const fb=$("predictionFeedback");
+  if(!app.prediction){fb.className="result show alert";fb.textContent="Choose a prediction first.";return;}
+  const ev=app.events.find(e=>e.type==="passend"&&e.pass===1);
+  const largest=Math.max(...app.initial);
+  const correct=app.prediction==="largest";
+  fb.className="result show "+(correct?"good":"neutral");
+  fb.innerHTML=correct
+    ?`Good prediction. After the first pass, the trace shows <strong>${largest}</strong> at the final position. Your task is now to investigate why repeated adjacent comparisons produce this pattern.`
+    :`Prediction recorded. Now test it against the first-pass evidence. The simulation will help you revise your reasoning if needed.`;
+};
+
+$("snapshot").onclick=()=>{
+  const e=app.events[app.index];
+  app.snapshots.push({array:[...e.array],pass:e.pass,comparisons:e.comparisons,swaps:e.swaps});
+  $("snapshots").innerHTML=app.snapshots.map((s,i)=>
+    `<div class="snapshot"><strong>Snapshot ${i+1}</strong><br>Array: [${s.array.join(", ")}]<br><span class="small">Pass ${s.pass} | Comparisons ${s.comparisons} | Swaps ${s.swaps}</span></div>`
+  ).join("");
+  updateProgress();
+};
+$("clearSnapshots").onclick=()=>{app.snapshots=[];$("snapshots").innerHTML='<p class="small">No snapshots saved yet.</p>';updateProgress();};
+
+$("loadArray").onclick=()=>{
+  const nums=$("customArray").value.split(",").map(x=>Number(x.trim()));
+  if(nums.length!==5 || nums.some(Number.isNaN)){alert("Please enter exactly five valid comma-separated numbers.");return;}
+  app.initial=nums;reset();
+};
+
+$("saveNotes").onclick=()=>{
+  if($("patternNote").value.trim().length<20 || $("boundaryNote").value.trim().length<20){
+    $("noteFeedback").className="result show alert";$("noteFeedback").textContent="Add evidence-based responses to both investigation questions.";return;
+  }
+  app.notes=true;$("noteFeedback").className="result show good";$("noteFeedback").textContent="Notebook saved for this session. Use these observations in your recommendation.";updateProgress();
+};
+
+$("evaluate").onclick=()=>{
+  const rec=$("recommendation").value, just=$("justification").value.toLowerCase();
+  const fb=$("recommendationFeedback");
+  if(!rec||just.length<50){fb.className="result show alert";fb.textContent="Choose a recommendation and justify it with specific evidence from your investigation.";return;}
+  app.recommendation=true;
+  const strong=rec.startsWith("Bubble Sort is suitable");
+  fb.className="result show "+(strong?"good":"neutral");
+  fb.innerHTML=strong
+    ?"<strong>Well justified direction.</strong> Bubble Sort can be useful for teaching because its passes and adjacent swaps are easy to trace. For practical use, your justification should also consider input size and efficiency."
+    :"Your claim has been recorded. Recheck it against your evidence: did the simulation support randomness, universal suitability, or an equality between comparisons and swaps?";
+  updateProgress();
+};
+
+function updateProgress(){
+  let d=0;if(app.prediction)d++;if(app.snapshots.length>=2)d++;if(app.notes)d++;if(app.recommendation)d++;
+  $("progressBar").style.width=(d/4*100)+"%";$("progressText").textContent=`${d}/4 major PBL stages completed.`;
+}
+$("complete").onclick=()=>{
+  const n=[...document.querySelectorAll(".reflection")].filter(x=>x.value.trim().length>=25).length;
+  const box=$("completion");
+  if(n<3){box.className="result show alert";box.textContent="Please complete all three reflection questions thoughtfully.";return;}
+  box.className="result show good";
+  box.innerHTML="<strong>PBL cycle completed.</strong> You have predicted, investigated, compared, analysed, justified a recommendation, and reflected on Bubble Sort pseudocode.";
+  $("progressBar").style.width="100%";
+};
+
+reset();updateProgress();
+</script>
+</body>
+</html>
